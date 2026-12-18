@@ -68,15 +68,5 @@ class MarcaSeeder extends Seeder
             'prefijo' => 'GA',
             'marca' => 'GAC',
         ]);
-        
-        /* Marca::create([
-            'prefijo' => 'TO',
-            'marca' => 'TOYOTA',
-        ]);
-        Marca::create([
-            'prefijo' => 'LE',
-            'marca' => 'LEXUS',
-        ]); */
-        
     }
 }

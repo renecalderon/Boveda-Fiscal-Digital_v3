@@ -14,7 +14,6 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             EmpresaSeeder::class,
-            EmpresasAdicionalesSeeder::class,
             MarcaSeeder::class,
             SucursalSeeder::class,
             RegimenesFiscalesSeeder::class,
