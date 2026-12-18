@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diagnóstico de Documentos por Categoría</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body { padding: 20px; }
+        pre { background-color: #f8f9fa; padding: 15px; border-radius: 5px; }
+        .success { color: green; }
+        .warning { color: orange; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Diagnóstico de Documentos por Categoría</h1>
+        <p class="lead">Resultados generados el: 2025-08-24 17:43:25</p>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                Resultado del diagnóstico
+            </div>
+            <div class="card-body">
+                <pre>2025-08-24 17:43:25 - Iniciando diagnóstico completo de carga de documentos por categoría
+2025-08-24 17:43:25 - Archivo de log:: /var/www/storage/logs/diagnostico-completo-2025-08-24-174325.log
+2025-08-24 17:43:25 - PASO 1: Verificando categorías de proveedor existentes
+2025-08-24 17:43:25 - Total de categorías:: 7
+2025-08-24 17:43:25 - Categoría encontrada: 1 - Mercancias
+2025-08-24 17:43:25 - Categoría encontrada: 2 - Servicios
+2025-08-24 17:43:25 - Categoría encontrada: 3 - Gastos
+2025-08-24 17:43:25 - Categoría encontrada: 4 - Gasto Operativo
+2025-08-24 17:43:25 - Categoría encontrada: 5 - Servicios Repse
+2025-08-24 17:43:25 - Categoría encontrada: 6 - Arrendamiento
+2025-08-24 17:43:25 - Categoría encontrada: 7 - Construcciones
+2025-08-24 17:43:25 - 
+PASO 2: Verificando tipos de documento existentes
+2025-08-24 17:43:25 - Total de tipos de documento:: 29
+2025-08-24 17:43:25 - Documento encontrado: 1 - Contratos Vigentes
+2025-08-24 17:43:25 - Documento encontrado: 2 - Constancia de Situación Fiscal
+2025-08-24 17:43:25 - Documento encontrado: 3 - Comprobante de Domicilio
+2025-08-24 17:43:25 - Documento encontrado: 4 - INE Representante Legal
+2025-08-24 17:43:25 - Documento encontrado: 5 - Caratula Cuenta Bancaria
+2025-08-24 17:43:25 - ... y 24 más
+2025-08-24 17:43:25 - 
+PASO 3: Verificando requisitos por categoría
+2025-08-24 17:43:25 - Total de requisitos:: 78
+2025-08-24 17:43:25 - Categorías con requisitos:: 7
+2025-08-24 17:43:25 - Categoría 1 (Mercancias) tiene 8 requisitos
+2025-08-24 17:43:25 -  - Requisito 1: Documento 1 (Contratos Vigentes)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -  - Requisito 2: Documento 2 (Constancia de Situación Fiscal)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -  - Requisito 3: Documento 3 (Comprobante de Domicilio)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -    ... y 5 más
+2025-08-24 17:43:25 - Categoría 2 (Servicios) tiene 10 requisitos
+2025-08-24 17:43:25 -  - Requisito 9: Documento 1 (Contratos Vigentes)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -  - Requisito 10: Documento 2 (Constancia de Situación Fiscal)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -  - Requisito 11: Documento 3 (Comprobante de Domicilio)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -    ... y 7 más
+2025-08-24 17:43:25 - Categoría 7 (Construcciones) tiene 8 requisitos
+2025-08-24 17:43:25 -  - Requisito 19: Documento 1 (Contratos Vigentes)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -  - Requisito 20: Documento 2 (Constancia de Situación Fiscal)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -  - Requisito 21: Documento 3 (Comprobante de Domicilio)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -    ... y 5 más
+2025-08-24 17:43:25 - Categoría 6 (Arrendamiento) tiene 9 requisitos
+2025-08-24 17:43:25 -  - Requisito 27: Documento 1 (Contratos Vigentes)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -  - Requisito 28: Documento 2 (Constancia de Situación Fiscal)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -  - Requisito 29: Documento 3 (Comprobante de Domicilio)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -    ... y 6 más
+2025-08-24 17:43:25 - Categoría 4 (Gasto Operativo) tiene 8 requisitos
+2025-08-24 17:43:25 -  - Requisito 36: Documento 1 (Contratos Vigentes)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -  - Requisito 37: Documento 2 (Constancia de Situación Fiscal)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -  - Requisito 38: Documento 3 (Comprobante de Domicilio)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -    ... y 5 más
+2025-08-24 17:43:25 - Categoría 5 (Servicios Repse) tiene 27 requisitos
+2025-08-24 17:43:25 -  - Requisito 44: Documento 1 (Contratos Vigentes)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -  - Requisito 45: Documento 2 (Constancia de Situación Fiscal)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -  - Requisito 46: Documento 3 (Comprobante de Domicilio)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -    ... y 24 más
+2025-08-24 17:43:25 - Categoría 3 (Gastos) tiene 8 requisitos
+2025-08-24 17:43:25 -  - Requisito 71: Documento 1 (Contratos Vigentes)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -  - Requisito 72: Documento 2 (Constancia de Situación Fiscal)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -  - Requisito 73: Documento 3 (Comprobante de Domicilio)
+2025-08-24 17:43:25 -    Aplica a: ambos, Obligatorio: Sí
+2025-08-24 17:43:25 -    ... y 5 más
+2025-08-24 17:43:25 - 
+PASO 4: Probando consultas específicas para cada categoría
+2025-08-24 17:43:25 - 
+Probando categoría: 1 - Mercancias
+2025-08-24 17:43:25 - SQL sin filtros: select * from `categoria_documento_requisitos` where `categoria_id` = ?
+2025-08-24 17:43:25 - Resultados sin filtros: 8
+2025-08-24 17:43:25 - SQL para física: select * from `categoria_documento_requisitos` where `categoria_id` = ? and (`aplica_a` = ? or `aplica_a` = ? or `aplica_a` is null)
+2025-08-24 17:43:25 - Resultados para física: 6
+2025-08-24 17:43:25 - SQL para moral: select * from `categoria_documento_requisitos` where `categoria_id` = ? and (`aplica_a` = ? or `aplica_a` = ? or `aplica_a` is null)
+2025-08-24 17:43:25 - Resultados para moral: 8
+2025-08-24 17:43:25 - Relaciones cargadas correctamente: 8
+2025-08-24 17:43:25 - Relaciones con fallos: 0
+2025-08-24 17:43:25 - 
+Probando categoría: 2 - Servicios
+2025-08-24 17:43:25 - SQL sin filtros: select * from `categoria_documento_requisitos` where `categoria_id` = ?
+2025-08-24 17:43:25 - Resultados sin filtros: 10
+2025-08-24 17:43:25 - SQL para física: select * from `categoria_documento_requisitos` where `categoria_id` = ? and (`aplica_a` = ? or `aplica_a` = ? or `aplica_a` is null)
+2025-08-24 17:43:25 - Resultados para física: 8
+2025-08-24 17:43:25 - SQL para moral: select * from `categoria_documento_requisitos` where `categoria_id` = ? and (`aplica_a` = ? or `aplica_a` = ? or `aplica_a` is null)
+2025-08-24 17:43:25 - Resultados para moral: 10
+2025-08-24 17:43:25 - Relaciones cargadas correctamente: 10
+2025-08-24 17:43:25 - Relaciones con fallos: 0
+2025-08-24 17:43:25 - 
+Probando categoría: 3 - Gastos
+2025-08-24 17:43:25 - SQL sin filtros: select * from `categoria_documento_requisitos` where `categoria_id` = ?
+2025-08-24 17:43:25 - Resultados sin filtros: 8
+2025-08-24 17:43:25 - SQL para física: select * from `categoria_documento_requisitos` where `categoria_id` = ? and (`aplica_a` = ? or `aplica_a` = ? or `aplica_a` is null)
+2025-08-24 17:43:25 - Resultados para física: 6
+2025-08-24 17:43:25 - SQL para moral: select * from `categoria_documento_requisitos` where `categoria_id` = ? and (`aplica_a` = ? or `aplica_a` = ? or `aplica_a` is null)
+2025-08-24 17:43:25 - Resultados para moral: 8
+2025-08-24 17:43:25 - Relaciones cargadas correctamente: 8
+2025-08-24 17:43:25 - Relaciones con fallos: 0
+2025-08-24 17:43:25 - 
+Probando categoría: 4 - Gasto Operativo
+2025-08-24 17:43:25 - SQL sin filtros: select * from `categoria_documento_requisitos` where `categoria_id` = ?
+2025-08-24 17:43:25 - Resultados sin filtros: 8
+2025-08-24 17:43:25 - SQL para física: select * from `categoria_documento_requisitos` where `categoria_id` = ? and (`aplica_a` = ? or `aplica_a` = ? or `aplica_a` is null)
+2025-08-24 17:43:25 - Resultados para física: 6
+2025-08-24 17:43:25 - SQL para moral: select * from `categoria_documento_requisitos` where `categoria_id` = ? and (`aplica_a` = ? or `aplica_a` = ? or `aplica_a` is null)
+2025-08-24 17:43:25 - Resultados para moral: 8
+2025-08-24 17:43:25 - Relaciones cargadas correctamente: 8
+2025-08-24 17:43:25 - Relaciones con fallos: 0
+2025-08-24 17:43:25 - 
+Probando categoría: 5 - Servicios Repse
+2025-08-24 17:43:25 - SQL sin filtros: select * from `categoria_documento_requisitos` where `categoria_id` = ?
+2025-08-24 17:43:25 - Resultados sin filtros: 27
+2025-08-24 17:43:25 - SQL para física: select * from `categoria_documento_requisitos` where `categoria_id` = ? and (`aplica_a` = ? or `aplica_a` = ? or `aplica_a` is null)
+2025-08-24 17:43:25 - Resultados para física: 25
+2025-08-24 17:43:25 - SQL para moral: select * from `categoria_documento_requisitos` where `categoria_id` = ? and (`aplica_a` = ? or `aplica_a` = ? or `aplica_a` is null)
+2025-08-24 17:43:25 - Resultados para moral: 27
+2025-08-24 17:43:25 - Relaciones cargadas correctamente: 27
+2025-08-24 17:43:25 - Relaciones con fallos: 0
+2025-08-24 17:43:25 - 
+Probando categoría: 6 - Arrendamiento
+2025-08-24 17:43:25 - SQL sin filtros: select * from `categoria_documento_requisitos` where `categoria_id` = ?
+2025-08-24 17:43:25 - Resultados sin filtros: 9
+2025-08-24 17:43:25 - SQL para física: select * from `categoria_documento_requisitos` where `categoria_id` = ? and (`aplica_a` = ? or `aplica_a` = ? or `aplica_a` is null)
+2025-08-24 17:43:25 - Resultados para física: 7
+2025-08-24 17:43:25 - SQL para moral: select * from `categoria_documento_requisitos` where `categoria_id` = ? and (`aplica_a` = ? or `aplica_a` = ? or `aplica_a` is null)
+2025-08-24 17:43:25 - Resultados para moral: 9
+2025-08-24 17:43:25 - Relaciones cargadas correctamente: 9
+2025-08-24 17:43:25 - Relaciones con fallos: 0
+2025-08-24 17:43:25 - 
+Probando categoría: 7 - Construcciones
+2025-08-24 17:43:25 - SQL sin filtros: select * from `categoria_documento_requisitos` where `categoria_id` = ?
+2025-08-24 17:43:25 - Resultados sin filtros: 8
+2025-08-24 17:43:25 - SQL para física: select * from `categoria_documento_requisitos` where `categoria_id` = ? and (`aplica_a` = ? or `aplica_a` = ? or `aplica_a` is null)
+2025-08-24 17:43:25 - Resultados para física: 6
+2025-08-24 17:43:25 - SQL para moral: select * from `categoria_documento_requisitos` where `categoria_id` = ? and (`aplica_a` = ? or `aplica_a` = ? or `aplica_a` is null)
+2025-08-24 17:43:25 - Resultados para moral: 8
+2025-08-24 17:43:25 - Relaciones cargadas correctamente: 8
+2025-08-24 17:43:25 - Relaciones con fallos: 0
+2025-08-24 17:43:25 - 
+PASO 5: Verificando estructura de las tablas
+2025-08-24 17:43:25 - ERROR al verificar estructura de tablas: SQLSTATE[42S02]: Base table or view not found: 1146 Table &#039;bfd-proveedor.categorias_proveedores&#039; doesn&#039;t exist (SQL: DESCRIBE categorias_proveedores)
+2025-08-24 17:43:25 - 
+Diagnóstico completo finalizado. Revise el archivo de log para más detalles: /var/www/storage/logs/diagnostico-completo-2025-08-24-174325.log
+</pre>
+            </div>
+        </div>
+        
+        <p>Para realizar pruebas adicionales, puede usar los siguientes enlaces:</p>
+        <ul>
+            <li><a href="test-categorias.php" target="_blank">Probar listado de categorías</a></li>
+            <li><a href="test-docs.php" target="_blank">Probar listado de documentos</a></li>
+        </ul>
+    </div>
+</body>
+</html>

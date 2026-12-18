@@ -1,0 +1,42 @@
+/vendor/
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Claude Code (configuración local del asistente)
+.claude/
+
+# Laravel 4 specific
+bootstrap/compiled.php
+app/storage/
+
+# Laravel 5 & Lumen specific
+public/storage
+public/hot
+
+# Laravel 5 & Lumen specific with changed public path
+public_html/storage
+public_html/hot
+
+storage/*.key
+.env
+Homestead.yaml
+Homestead.json
+/.vagrant
+.phpunit.result.cache
+.DS_Store
+sistemaAnterior/*
+ATO0108161E1202511BN.xml
+ATO0108161E1202512BN.xml
+ATO0108161E1202512CT.xml
+
+# Ignorar certificados
+storage/app/sat/certificados/
+amda.mx-CIRCULARES A ASOCIADOS 2025.pdf
+
+# Documentos fiscales locales; no versionar declaraciones reales
+/declaracion/
+/declaraciones/
+
+# Generador de los tutoriales en Word (docs/tutoriales)
+__pycache__/

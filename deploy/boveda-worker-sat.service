@@ -1,0 +1,27 @@
+[Unit]
+Description=Boveda queue worker (cola SAT: scraping FIEL + normalizacion)
+After=network.target mysql.service
+# Espeja al servicio principal boveda-worker.service; la unica diferencia es
+# que este consume SOLO la cola `sat` (ver config/sat.php -> 'queue').
+
+[Service]
+Type=simple
+# Ajusta User/Group al mismo usuario del servicio boveda-worker.service existente
+# (normalmente www-data o el usuario del deploy).
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/boveda2.alden.mx
+Restart=always
+RestartSec=5
+# Apagado rapido: si el scraper esta a media ejecucion, systemd espera solo
+# 20s y luego lo mata. Se acepta perder ese ActualizarEstadoSatJob a cambio de
+# que los restarts/deploys no queden bloqueados esperando el job lento del SAT.
+TimeoutStopSec=20
+# --queue=sat: solo procesa los jobs del SAT. No toca la cola `default`.
+# 1 worker en serie basta; el scraping con FIEL no debe correr en paralelo por RFC.
+ExecStart=/usr/bin/php /var/www/boveda2.alden.mx/artisan queue:work --queue=sat --memory=2048 --timeout=1800 --tries=1 --sleep=3
+# Reinicio limpio al desplegar (php artisan queue:restart envia la senal).
+ExecStop=/bin/kill -s SIGTERM $MAINPID
+
+[Install]
+WantedBy=multi-user.target

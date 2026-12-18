@@ -1,0 +1,1 @@
+2025-08-24 22:15:59 - Solicitud recibida: categoria=no proporcionado, proveedor=no proporcionado

@@ -1,0 +1,2 @@
+which tesseract
+exit

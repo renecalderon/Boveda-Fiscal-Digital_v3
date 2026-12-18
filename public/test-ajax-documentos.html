@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba AJAX de Documentos por Categoría</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        select {
+            padding: 8px;
+            width: 100%;
+            max-width: 300px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+            min-height: 100px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+        .error {
+            color: red;
+        }
+        .status {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .log {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 5px;
+        }
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>Prueba AJAX de Documentos por Categoría</h1>
+    
+    <div class="form-group">
+        <label for="categoria_id">Seleccione una categoría:</label>
+        <select id="categoria_id">
+            <option value="">-- Seleccione --</option>
+            <!-- Las opciones se cargarán dinámicamente -->
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label for="tipo_persona">Tipo de persona:</label>
+        <select id="tipo_persona">
+            <option value="ambos">Ambos</option>
+            <option value="persona_natural">Persona Natural</option>
+            <option value="persona_juridica">Persona Jurídica</option>
+        </select>
+    </div>
+    
+    <button id="btn_cargar">Cargar Documentos</button>
+    <button id="btn_test_api">Probar API Directa</button>
+    
+    <div id="result">
+        <p>Seleccione una categoría y haga clic en "Cargar Documentos"</p>
+    </div>
+    
+    <div class="log">
+        <h3>Log de Actividad:</h3>
+        <div id="log-container"></div>
+    </div>
+    
+    <script>
+        $(document).ready(function() {
+            // Log helper
+            function logMessage(message, type = 'info') {
+                const timestamp = new Date().toLocaleTimeString();
+                const logEntry = $('<div class="log-entry"></div>')
+                    .html(`<span>[${timestamp}] ${message}</span>`)
+                    .addClass(type);
+                $('#log-container').prepend(logEntry);
+            }
+            
+            // Cargar categorías disponibles
+            function cargarCategorias() {
+                logMessage("Cargando lista de categorías...");
+                
+                // Usar el archivo verificar-documentos.php para extraer categorías
+                $.get('verificar-documentos.php', function(data) {
+                    // Extraer las opciones del select
+                    const selectHtml = $(data).find('select[name="categoria"]').html();
+                    if (selectHtml) {
+                        $('#categoria_id').html(selectHtml);
+                        logMessage("Categorías cargadas correctamente", "success");
+                    } else {
+                        logMessage("No se pudieron cargar las categorías", "error");
+                    }
+                }).fail(function() {
+                    logMessage("Error al cargar categorías", "error");
+                });
+            }
+            
+            // Cargar documentos por categoría (AJAX real)
+            function cargarDocumentosPorCategoria() {
+                const categoriaId = $('#categoria_id').val();
+                const tipoPersona = $('#tipo_persona').val();
+                
+                if (!categoriaId) {
+                    logMessage("Debe seleccionar una categoría", "error");
+                    return;
+                }
+                
+                $('#result').html('<p class="loading">Cargando documentos...</p>');
+                logMessage(`Cargando documentos para categoría ${categoriaId} (${tipoPersona})`);
+                
+                $.ajax({
+                    url: 'test-api-documentos.php',
+                    method: 'GET',
+                    data: {
+                        categoria_id: categoriaId,
+                        tipo_persona: tipoPersona
+                    },
+                    dataType: 'json',
+                    success: function(response) {
+                        logMessage("Respuesta recibida del servidor", "success");
+                        console.log('Respuesta:', response);
+                        
+                        let html = '';
+                        
+                        if (response.error) {
+                            html = `<p class="error">Error: ${response.error}</p>`;
+                            logMessage(`Error: ${response.error}`, "error");
+                        } else if (response && response.length) {
+                            html = '<table>';
+                            html += '<tr><th>ID</th><th>Documento</th><th>Obligatorio</th><th>Aplica a</th></tr>';
+                            
+                            response.forEach(function(doc) {
+                                html += `<tr>
+                                    <td>${doc.id}</td>
+                                    <td>${doc.nombre}</td>
+                                    <td>${doc.es_obligatorio ? 'Sí' : 'No'}</td>
+                                    <td>${doc.aplica_a}</td>
+                                </tr>`;
+                            });
+                            
+                            html += '</table>';
+                            html += `<p class="status success">Se encontraron ${response.length} documentos.</p>`;
+                            logMessage(`Se cargaron ${response.length} documentos`, "success");
+                        } else {
+                            html = '<p class="status">No se encontraron documentos para esta categoría</p>';
+                            logMessage("No se encontraron documentos", "warning");
+                        }
+                        
+                        $('#result').html(html);
+                    },
+                    error: function(xhr) {
+                        const errorMsg = xhr.responseJSON ? xhr.responseJSON.error : 'Error desconocido';
+                        $('#result').html(`<p class="error">Error: ${errorMsg}</p>`);
+                        logMessage(`Error de AJAX: ${errorMsg}`, "error");
+                    }
+                });
+            }
+            
+            // Probar API directamente
+            function probarAPIDirecta() {
+                const categoriaId = $('#categoria_id').val();
+                
+                if (!categoriaId) {
+                    logMessage("Debe seleccionar una categoría para la prueba API", "error");
+                    return;
+                }
+                
+                const url = `test-api-documentos.php?categoria_id=${categoriaId}&tipo_persona=${$('#tipo_persona').val()}`;
+                logMessage(`Abriendo API directa: ${url}`);
+                
+                // Abrir en una nueva ventana/tab
+                window.open(url, '_blank');
+            }
+            
+            // Eventos
+            $('#btn_cargar').click(cargarDocumentosPorCategoria);
+            $('#btn_test_api').click(probarAPIDirecta);
+            
+            // Inicializar
+            cargarCategorias();
+            
+            logMessage("Página inicializada");
+        });
+    </script>
+</body>
+</html>
